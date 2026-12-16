@@ -3,6 +3,13 @@ let currentAuditId = null;
 let currentDomain = '';
 const recMap = new Map(); // index → rec object, rebuilt on each audit
 
+document.addEventListener('error', (event) => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && image.hasAttribute('data-hide-on-error')) {
+    image.style.display = 'none';
+  }
+}, true);
+
 // ── "How it works?" modal ─────────────────────────────────────────────────
 const hiwModal  = document.getElementById('hiw-modal');
 const hiwClose  = document.getElementById('hiw-close');
@@ -445,7 +452,7 @@ function renderRecentAudits() {
       <span class="text-xs text-slate-400 shrink-0">Recent:</span>
       ${recent.map(d => `<button data-quick="${esc(d)}"
         class="inline-flex items-center gap-1.5 text-xs bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 px-2.5 py-1 rounded-full transition-colors font-medium text-slate-600 shadow-sm">
-        <img src="https://www.google.com/s2/favicons?sz=16&domain_url=${encodeURIComponent(d)}" alt="" class="w-3.5 h-3.5 rounded-sm" onerror="this.style.display='none'">
+        <img src="https://www.google.com/s2/favicons?sz=16&domain_url=${encodeURIComponent(d)}" alt="" class="w-3.5 h-3.5 rounded-sm" data-hide-on-error>
         ${esc(d)}
       </button>`).join('')}
     </div>`;
@@ -1371,8 +1378,8 @@ function openReportWindow(data) {
 </head>
 <body>
 <div class="no-print" style="background:#f8fafc;border-bottom:1px solid #e2e8f0;padding:12px 24px;display:flex;align-items:center;gap:12px">
-  <button onclick="window.print()" style="background:#1e293b;color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600">🖨 Print / Save as PDF</button>
-  <button onclick="window.close()" style="background:#fff;border:1px solid #e2e8f0;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px">✕ Close</button>
+  <button id="print-report" style="background:#1e293b;color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600">🖨 Print / Save as PDF</button>
+  <button id="close-report" style="background:#fff;border:1px solid #e2e8f0;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px">✕ Close</button>
   <span style="font-size:12px;color:#94a3b8;margin-left:auto">Tip: In the print dialog choose "Save as PDF" → set margins to Minimal for best results</span>
 </div>
 
@@ -1419,7 +1426,12 @@ function openReportWindow(data) {
 </html>`;
 
   const w = window.open('', '_blank');
-  if (w) { w.document.write(html); w.document.close(); }
+  if (w) {
+    w.document.write(html);
+    w.document.close();
+    w.document.getElementById('print-report')?.addEventListener('click', () => w.print());
+    w.document.getElementById('close-report')?.addEventListener('click', () => w.close());
+  }
 }
 
 // ── Re-audit score diff ────────────────────────────────────────────────────
@@ -1904,7 +1916,7 @@ function spinnerCard(domain) {
   if (nameEl) nameEl.textContent = domain;
   if (dateEl) dateEl.textContent = 'Auditing — this takes about 60 seconds…';
   if (faviconEl) {
-    faviconEl.innerHTML = `<img src="https://www.google.com/s2/favicons?sz=32&domain_url=${encodeURIComponent(domain)}" alt="" class="w-6 h-6" onerror="this.style.display='none'">`;
+    faviconEl.innerHTML = `<img src="https://www.google.com/s2/favicons?sz=32&domain_url=${encodeURIComponent(domain)}" alt="" class="w-6 h-6" data-hide-on-error>`;
   }
   return ''; // business-card inner HTML is now in the header elements
 }
@@ -2267,7 +2279,7 @@ function renderSiteIntro(data) {
   el.innerHTML = `
     <div class="flex items-center gap-3 mb-3">
       <div class="w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 overflow-hidden">
-        <img src="https://www.google.com/s2/favicons?sz=32&domain_url=${esc(data.domain)}" alt="" class="w-5 h-5" onerror="this.style.display='none';this.parentElement.innerHTML='<svg class=\\'w-5 h-5 text-blue-400\\' fill=\\'none\\' viewBox=\\'0 0 24 24\\' stroke=\\'currentColor\\'><circle cx=\\'12\\' cy=\\'12\\' r=\\'10\\'/></svg>'">
+        <img src="https://www.google.com/s2/favicons?sz=32&domain_url=${esc(data.domain)}" alt="" class="w-5 h-5" data-hide-on-error>
       </div>
       <div>
         <div class="font-semibold text-sm text-slate-800">About ${esc(data.domain)}</div>
@@ -2312,7 +2324,7 @@ function renderFullAudit(data) {
   }
   if (dateEl) dateEl.textContent = dateLabel;
   if (faviconEl && !faviconEl.querySelector('img')) {
-    faviconEl.innerHTML = `<img src="https://www.google.com/s2/favicons?sz=32&domain_url=${encodeURIComponent(data.domain)}" alt="" class="w-6 h-6" onerror="this.style.display='none'">`;
+    faviconEl.innerHTML = `<img src="https://www.google.com/s2/favicons?sz=32&domain_url=${encodeURIComponent(data.domain)}" alt="" class="w-6 h-6" data-hide-on-error>`;
   }
   // Set data-domain on score-header for print header
   const hdr = document.getElementById('score-header');

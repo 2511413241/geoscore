@@ -24,15 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
-        }
-      }
-    }
-  </script>
+  <script src="tailwind.config.js"></script>
   <link rel="stylesheet" href="print.css" media="print">
   <style>
     /* ── Animations ─────────────────────────────────────────────── */
@@ -593,11 +585,11 @@
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="text-xs text-slate-400">Try:</span>
           <button class="inline-flex items-center gap-1 text-xs bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 px-2 py-0.5 rounded-full transition-colors font-medium text-slate-600 shadow-sm" data-quick="stripe.com">
-            <img src="https://www.google.com/s2/favicons?sz=16&domain_url=stripe.com" alt="" class="w-3 h-3 rounded-sm" onerror="this.style.display='none'">stripe.com</button>
+            <img src="https://www.google.com/s2/favicons?sz=16&domain_url=stripe.com" alt="" class="w-3 h-3 rounded-sm" data-hide-on-error>stripe.com</button>
           <button class="inline-flex items-center gap-1 text-xs bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 px-2 py-0.5 rounded-full transition-colors font-medium text-slate-600 shadow-sm" data-quick="booking.com">
-            <img src="https://www.google.com/s2/favicons?sz=16&domain_url=booking.com" alt="" class="w-3 h-3 rounded-sm" onerror="this.style.display='none'">booking.com</button>
+            <img src="https://www.google.com/s2/favicons?sz=16&domain_url=booking.com" alt="" class="w-3 h-3 rounded-sm" data-hide-on-error>booking.com</button>
           <button class="inline-flex items-center gap-1 text-xs bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 px-2 py-0.5 rounded-full transition-colors font-medium text-slate-600 shadow-sm" data-quick="timeout.com">
-            <img src="https://www.google.com/s2/favicons?sz=16&domain_url=timeout.com" alt="" class="w-3 h-3 rounded-sm" onerror="this.style.display='none'">timeout.com</button>
+            <img src="https://www.google.com/s2/favicons?sz=16&domain_url=timeout.com" alt="" class="w-3 h-3 rounded-sm" data-hide-on-error>timeout.com</button>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <span id="semantic-badge" class="text-xs px-2 py-0.5 rounded"></span>
